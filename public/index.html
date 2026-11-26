@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korsningslabbet – arv och dominans</title>
+<meta name="description" content="Bygg ett korsningsschema och ge varje barn rätt färg. Biologi åk 7–9: arvsmassans egenskaper och dominans.">
+<meta name="theme-color" content="#f7f3e8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.com/kotten.js" defer></script>
+</head>
+<body>
+
+<section id="startskarm">
+  <div class="start-inner">
+    <h1>Korsningslabbet</h1>
+    <p class="ingress">Sätt föräldrarnas anlag runt rutan, låt rutnätet visa de fyra barnen och välj
+      vilken färg varje barn får. Två anlag från varje förälder – ett räcker för att färgen ska synas.</p>
+    <div class="start-bild" aria-hidden="true">
+      <svg viewBox="0 0 420 130" role="presentation">
+        <rect x="10" y="20" width="86" height="86" rx="16" fill="#e8b93a"/>
+        <text x="53" y="76" text-anchor="middle" font-size="34" font-family="Georgia, serif" fill="#4a3b12">GG</text>
+        <text x="150" y="72" text-anchor="middle" font-size="34" fill="#8b8272">×</text>
+        <rect x="180" y="20" width="86" height="86" rx="16" fill="#5f9b52"/>
+        <text x="223" y="76" text-anchor="middle" font-size="34" font-family="Georgia, serif" fill="#f6f2e5">gg</text>
+        <text x="300" y="72" text-anchor="middle" font-size="34" fill="#8b8272">→</text>
+        <rect x="322" y="20" width="86" height="86" rx="16" fill="#e8b93a"/>
+        <text x="365" y="76" text-anchor="middle" font-size="30" font-family="Georgia, serif" fill="#4a3b12">Gg</text>
+      </svg>
+    </div>
+    <button id="spela" class="spela" aria-label="Spela">Spela</button>
+    <p class="vuxen">Sex uppgifter, ungefär fyra minuter. Ingen tid, inga liv – fel svar förklarar och
+      ger en ny chans. Fungerar utan ljud; ljudknappen sitter i hörnet.</p>
+    <details class="laroplan">
+      <summary>Läroplan och källa</summary>
+      <p><strong>Biologi åk 7–9, BI.7-9.1.1:</strong> ”Livets uppkomst, utveckling och mångfald samt
+        evolutionens mekanismer. Arvsmassans egenskaper och förhållandet mellan arv och miljö.”</p>
+      <p>Appen tränar att varje förälder ger ett av sina två anlag, att ett dominant anlag syns även i
+        enkel upplaga (Gg blir gul) och att två blandade föräldrar ger 3:1. Sista nivån visar
+        ofullständig dominans, där båda anlagen syns i färgen.</p>
+      <p>Fakta: Mendels ärtexperiment (1866) och ofullständig dominans hos lejontand
+        (<em>Antirrhinum</em>). Inga mänskliga egenskaper används – ögonfärg och örsnibb är inte
+        enkla monogena drag.</p>
+    </details>
+  </div>
+</section>
+
+<section id="spelet" hidden>
+  <header class="hud">
+    <div class="niva" id="niva">Nivå 1</div>
+    <div class="stjarnor" aria-label="Stjärnor"><span aria-hidden="true">★</span><b id="stjarnor">0</b></div>
+    <div class="hud-knappar">
+      <button id="hjalp" class="hud-knapp" aria-label="Ledtråd">?</button>
+      <button id="ljud" class="hud-knapp" aria-label="Stäng av ljud" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <main class="scen">
+    <aside class="foraldrar">
+      <div class="foralder" id="mamma">
+        <div class="f-huvud">Mamma</div>
+        <div class="f-kropp"><span class="f-prick" id="mamma-prick"></span><span class="f-typ" id="mamma-typ">Gg</span></div>
+        <div class="f-farg" id="mamma-farg">gul</div>
+      </div>
+      <div class="foralder" id="pappa">
+        <div class="f-huvud">Pappa</div>
+        <div class="f-kropp"><span class="f-prick" id="pappa-prick"></span><span class="f-typ" id="pappa-typ">gg</span></div>
+        <div class="f-farg" id="pappa-farg">grön</div>
+      </div>
+    </aside>
+
+    <section class="brada" aria-label="Korsningsschema">
+      <div class="rutnat" id="rutnat"></div>
+    </section>
+  </main>
+
+  <div class="bricka" id="bricka"></div>
+  <p class="svar" id="svar" role="status" aria-live="polite"></p>
+</section>
+
+<div id="slut" hidden>
+  <div class="slut-inner">
+    <div class="slut-stjarna" aria-hidden="true">★</div>
+    <p class="slut-antal" id="slut-antal">6 stjärnor</p>
+    <p class="slut-text">Alla nivåer klara!</p>
+    <button id="igen" class="spela" aria-label="Spela igen">Spela igen</button>
+  </div>
+</div>
+
+<script src="genetik.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
