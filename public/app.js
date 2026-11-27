@@ -19,15 +19,7 @@
   function speak(text) {
     if (S.tyst || !text) return;
     if (window.__rost && window.__rost(text)) return;
-    if ('speechSynthesis' in window) {
-      try {
-        var t = new SpeechSynthesisUtterance(text);
-        t.lang = 'sv-SE';
-        t.rate = 0.95;
-        speechSynthesis.cancel();
-        speechSynthesis.speak(t);
-      } catch (e) { /* tyst klassrum: texten står ändå kvar */ }
-    }
+    
   }
   function blipp(frekvens) {
     if (S.tyst) return;
@@ -363,7 +355,7 @@
     this.setAttribute('aria-label', S.tyst ? 'Sätt på ljud' : 'Stäng av ljud');
     this.setAttribute('aria-pressed', String(!S.tyst));
     if (S.tyst) {
-      try { speechSynthesis.cancel(); } catch (e) {}
+      window.__rostStopp();
       if (window.skolappar && window.skolappar.event) {
         try { window.skolappar.event('sound_off'); } catch (e) {}
       }
