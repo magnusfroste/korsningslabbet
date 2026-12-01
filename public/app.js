@@ -281,7 +281,6 @@
     ritaAllt();
     var kvar = U.length - 1 - S.i;
     if (window.skolappar && window.skolappar.event) {
-      try { window.skolappar.event('level', nivaNummer()); } catch (e) {}
       try { window.skolappar.event('round_done', utanFel ? 100 : 80); } catch (e) {}
     }
     void kvar;
@@ -304,6 +303,10 @@
     S.fas = 'anlag'; S.slot = null; S.cell = null; S.hjalpCell = null;
     S.kol = [null, null]; S.rad = [null, null];
     S.fen = [null, null, null, null]; S.fel = 0;
+    if (window.skolappar && window.skolappar.event) {
+      try { window.skolappar.event('round_start'); } catch (e) {}
+      try { window.skolappar.event('level', nivaNummer()); } catch (e) {}
+    }
     ritaAllt();
     var t = 'Mamma har ' + GEN.genotypOrd(d(), u().mamma[0] + u().mamma[1]) +
       '. Pappa har ' + GEN.genotypOrd(d(), u().pappa[0] + u().pappa[1]) +
@@ -336,9 +339,6 @@
     $('startskarm').hidden = true;
     $('spelet').hidden = false;
     borjaUppgift();
-    if (window.skolappar && window.skolappar.event) {
-      try { window.skolappar.event('round_start'); } catch (e) {}
-    }
   }
 
   $('spela').addEventListener('click', starta);
