@@ -11,13 +11,14 @@ import json
 import os
 import shutil
 import subprocess
-import sys
 from concurrent.futures import ThreadPoolExecutor
+
+from omni import speak  # Shipholm's voice omni; needs SHIPHOLM_API_KEY
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(HERE, "public")
 LJUD = os.path.join(PUB, "ljud")
-VOICE = "sv-SE-SofieNeural"
+VOICE = "sv-SE-SofieNeural"  # the old voice's name: kept only so the file ids stay the same
 ROSTEN = "/opt/data/projects/skolappar-next/tools/rosten.js"
 
 os.makedirs(LJUD, exist_ok=True)
@@ -38,14 +39,9 @@ def tala(text):
     out = os.path.join(LJUD, hid + ".mp3")
     if os.path.exists(out) and os.path.getsize(out) > 800:
         return hid
-    import time
-    for försök in range(4):
-        p = subprocess.run([sys.executable, "-m", "edge_tts", "--voice", VOICE, "--rate=-4%",
-                            "--text", text, "--write-media", out], capture_output=True)
-        if p.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 800:
-            return hid
-        time.sleep(2 + försök * 3)
-    raise RuntimeError("edge-tts nekade: " + text + " :: " + p.stderr.decode()[-200:])
+    if speak(text, out):
+        return hid
+    raise RuntimeError("omni did not read: " + text)
 
 
 for t in meningar:          # en i taget: tjänsten stänger av vid för många parallella
