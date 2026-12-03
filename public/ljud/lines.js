@@ -20,5 +20,6 @@ window.__ROST = {
  "Rött och vitt blandas: RV blir rosa. Bara RR blir röd och bara VV blir vit.": "bf7331c3a2",
  "Mamma har stort R och litet V. Pappa har stort R och litet V. Sätt deras anlag runt rutan.": "1bb0520849",
  "1 röd, 2 rosa och 1 vit.": "87a94a7ede",
- "Alla nivåer klara!": "6e2bdc5305"
+ "Alla nivåer klara!": "6e2bdc5305",
+ "Tryck på en tom ruta och välj ett av förälderns anlag.": "4956edebdc"
 };
